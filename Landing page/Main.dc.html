@@ -1,0 +1,513 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--surface:#f6f4f0;--surface-raised:#ffffff;--surface-sunken:#ebe7e0;--ink:#1a2430;--ink-muted:#56606b;--line:#d6d0c6;--line-strong:#7d766c;--navy:#16365c;--on-navy:#ffffff;--navy-soft:#dfe7f0;--navy-ink:#16365c;--brick:#b4461b;--on-brick:#ffffff;--brick-soft:#f6e2d6;--brick-ink:#8f3712;--concrete:#b9b3a8;--success:#1a6b55;--success-soft:#ddeee8;--warning:#e9a420;--on-warning:#1f1607;--warning-soft:#fbefd4;--warning-ink:#7a5200;--danger:#b42318;--danger-soft:#fbe4e1;--focus:#16365c;--shadow-1:0 1px 2px rgba(26,36,48,0.08);--shadow-2:0 8px 24px rgba(26,36,48,0.14);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:2px;--radius-md:4px;--radius-lg:8px;--font-sans:"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;--text-display:800 48px/52px var(--font-sans);--text-h1:700 32px/40px var(--font-sans);--text-h2:700 24px/32px var(--font-sans);--text-h3:600 18px/26px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-body-sm:400 14px/20px var(--font-sans);--text-label:600 13px/16px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-price:700 22px/28px var(--font-sans);--text-price-lg:800 32px/36px var(--font-sans);}}</style>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Minh Phương — Vật liệu xây dựng</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#f6f4f0}
+a{color:#16365c}a:hover{color:#0f2744}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #16365c;outline-offset:2px}
+/* Nút Zalo nổi (máy tính) */
+.mp-zalo-fab{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 14px;background:#0068ff;color:#fff;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(26,36,48,.22)}
+.mp-zalo-fab:hover{color:#fff;background:#0057d6}
+.mp-zalo-fab:focus-visible{outline:2px solid #16365c;outline-offset:3px}
+.mp-zalo-badge{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#0068ff;font-weight:800;font-size:10px;letter-spacing:-0.02em}
+/* Thanh liên hệ cố định (điện thoại) */
+.mp-mobile-bar{display:none}
+@media (max-width:768px){
+.mp-zalo-fab{display:none}
+.mp-mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #d6d0c6;box-shadow:0 -4px 16px rgba(26,36,48,.10);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+.mp-mobile-bar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:4px;text-decoration:none;font-weight:600;font-size:13px;line-height:16px}
+.mp-bar-call{color:#16365c;border:1px solid #7d766c}
+.mp-bar-zalo{background:#0068ff;color:#fff}
+.mp-bar-quote{background:#b4461b;color:#fff}
+.mp-mobile-bar a:hover{color:inherit}
+.mp-bar-zalo:hover,.mp-bar-quote:hover{color:#fff}
+.mp-page{padding-bottom:76px}
+}
+/* Trạng thái gửi form */
+.mp-status:empty{display:none}
+.mp-status{font-size:14px;line-height:20px;padding:12px 14px;border-radius:4px}
+.mp-status.is-error{background:#fbe4e1;color:#b42318}
+.mp-status.is-ok{background:#ddeee8;color:#1a6b55;font-weight:600}
+.mp-status.is-busy{background:#dfe7f0;color:#16365c}
+.mp-submit:disabled{opacity:.6;cursor:wait}
+.mp-invalid{border-color:#b42318 !important;background:#fff8f7 !important}
+/* Hiệu ứng nút: rê chuột vào thì nhấp nháy */
+.mp-btn{--mp-glow:22,54,92;transition:transform .15s ease,background-color .15s ease}
+.mp-glow-navy{--mp-glow:22,54,92}
+.mp-glow-brick{--mp-glow:180,70,27}
+.mp-glow-zalo{--mp-glow:0,104,255}
+@keyframes mp-blink{
+0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(var(--mp-glow),.55)}
+50%{filter:brightness(1.3);box-shadow:0 0 0 8px rgba(var(--mp-glow),0),0 0 18px 2px rgba(var(--mp-glow),.45)}
+}
+@media (hover:hover){
+.mp-btn:hover{animation:mp-blink .8s ease-in-out infinite;transform:translateY(-2px)}
+.mp-btn-outline:hover{background:#dfe7f0 !important;border-color:#16365c !important}
+}
+.mp-btn:focus-visible{animation:mp-blink .8s ease-in-out infinite}
+.mp-btn:active{transform:translateY(0) scale(.97)}
+.mp-btn:disabled{animation:none;transform:none}
+@media (prefers-reduced-motion:reduce){.mp-btn:hover,.mp-btn:focus-visible{animation:none;filter:brightness(1.15)}}
+/* Ô tải file trong form */
+.mp-file{font:inherit;font-size:14px;color:#56606b;padding:10px 12px;border:1px dashed #7d766c;border-radius:2px;background:#f6f4f0;width:100%;box-sizing:border-box;cursor:pointer}
+.mp-file::file-selector-button{font:inherit;font-weight:600;font-size:14px;margin-right:12px;min-height:36px;padding:0 14px;border:1px solid #16365c;border-radius:4px;background:#fff;color:#16365c;cursor:pointer}
+</style>
+</helmet>
+<div class="mp-page" style="font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif; color: #1a2430; background: #f6f4f0; min-height: 100vh">
+
+<!-- Thanh trên cùng -->
+<div style="background: #16365c; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; line-height: 16px">
+<span>Phân phối vật liệu xây dựng cho nhà thầu, công ty xây dựng và đại lý cấp 2</span>
+<span style="display: flex; gap: 24px; flex-wrap: wrap">
+<span>Giờ làm việc: [GIỜ MỞ CỬA]</span>
+<span>Kho: [ĐỊA CHỈ KHO]</span>
+</span>
+</div>
+</div>
+
+<!-- Đầu trang -->
+<header style="background: #ffffff; border-bottom: 1px solid #d6d0c6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 12px; color: #16365c">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 12px); gap: 3px">
+<span style="width: 12px; height: 8px; background: #16365c"></span>
+<span style="width: 12px; height: 8px; background: #b4461b"></span>
+<span style="width: 12px; height: 8px; background: #b9b3a8"></span>
+<span style="width: 12px; height: 8px; background: #16365c"></span>
+</span>
+<span style="font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.01em">Minh Phương</span>
+</a>
+<nav aria-label="Điều hướng chính" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<a href="#san-pham" style="color: #1a2430; text-decoration: none; padding: 10px 0">Sản phẩm</a>
+<a href="#vi-sao" style="color: #1a2430; text-decoration: none; padding: 10px 0">Vì sao chọn chúng tôi</a>
+<a href="#quy-trinh" style="color: #1a2430; text-decoration: none; padding: 10px 0">Quy trình đặt hàng</a>
+<a href="#bao-gia" style="color: #1a2430; text-decoration: none; padding: 10px 0">Liên hệ</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<a href="tel:0983605969" style="display: flex; align-items: center; gap: 8px; color: #16365c; text-decoration: none; font-weight: 700; font-size: 16px; min-height: 44px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+Hotline 0983 605 969
+</a>
+<a href="#bao-gia" class="mp-btn mp-glow-brick" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #b4461b; color: #ffffff; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 15px">Yêu cầu báo giá</a>
+</div>
+</div>
+</header>
+
+<!-- Hero -->
+<section id="top" style="border-bottom: 1px solid #d6d0c6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; background: #dfe7f0; color: #16365c; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; padding: 6px 10px; border-radius: 2px">TỔNG CÔNG TY VẬT LIỆU XÂY DỰNG MINH PHƯƠNG</span>
+<h1 style="margin: 0; font-size: 56px; line-height: 60px; font-weight: 800; letter-spacing: -0.02em; color: #16365c">Vật liệu vững,<br>công trình bền</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #56606b; max-width: 560px">Xi măng, thép, gạch, cát đá — đúng quy cách, giá sỉ rõ ràng, giao tận công trình. Gửi danh sách vật tư, chúng tôi gửi báo giá trong 30 phút.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#san-pham" class="mp-btn mp-glow-navy" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #16365c; color: #ffffff; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px">Xem bảng giá</a>
+<a href="tel:0983605969" class="mp-btn mp-glow-navy mp-btn-outline" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #ffffff; color: #16365c; border: 1px solid #7d766c; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; box-sizing: border-box">Gọi 0983 605 969</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 8px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #1a2430">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a6b55" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+Đạt tiêu chuẩn TCVN
+</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #1a2430">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a6b55" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+Có hoá đơn VAT
+</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #1a2430">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a6b55" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+Giao trong 24 giờ nội thành
+</span>
+</div>
+</div>
+<!-- Họa tiết gạch xếp so le -->
+<div aria-hidden="true" style="flex: 1 1 420px; min-width: 0; max-width: 520px; height: 420px; overflow: hidden; border-radius: 8px; background: #ebe7e0; display: flex; flex-direction: column; gap: 6px; padding: 6px; box-sizing: border-box">
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 1; background: #b9b3a8"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 1; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b4461b"></div><div style="flex: 2; background: #b9b3a8"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 1; background: #16365c"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 1; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 2; background: #b4461b"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 1; background: #16365c"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 1; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 1; background: #b4461b"></div></div>
+<div style="display: flex; gap: 6px; flex: 1"><div style="flex: 1; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div><div style="flex: 2; background: #16365c"></div><div style="flex: 2; background: #b9b3a8"></div></div>
+</div>
+</div>
+</section>
+
+<!-- Dải cam kết -->
+<section aria-label="Cam kết dịch vụ" style="background: #ffffff; border-bottom: 1px solid #d6d0c6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 28px; line-height: 36px; font-weight: 800; color: #16365c; font-variant-numeric: tabular-nums">30 phút</span>
+<span style="font-size: 14px; line-height: 20px; color: #56606b">Gửi báo giá sau khi nhận danh sách vật tư</span>
+</div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 28px; line-height: 36px; font-weight: 800; color: #16365c; font-variant-numeric: tabular-nums">24 giờ</span>
+<span style="font-size: 14px; line-height: 20px; color: #56606b">Giao tận công trình trong nội thành</span>
+</div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 28px; line-height: 36px; font-weight: 800; color: #16365c; font-variant-numeric: tabular-nums">5%</span>
+<span style="font-size: 14px; line-height: 20px; color: #56606b">Chiết khấu cho đơn từ 10 tấn</span>
+</div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 28px; line-height: 36px; font-weight: 800; color: #16365c; font-variant-numeric: tabular-nums">[SỐ] SKU</span>
+<span style="font-size: 14px; line-height: 20px; color: #56606b">Mã hàng sẵn kho, đủ quy cách</span>
+</div>
+</div>
+</section>
+
+<!-- Sản phẩm -->
+<section id="san-pham">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #56606b">DANH MỤC SẢN PHẨM</span>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em">Vật tư chính cho mọi hạng mục</h2>
+</div>
+<a href="#bao-gia" style="font-size: 15px; font-weight: 600; color: #16365c; min-height: 44px; display: inline-flex; align-items: center">Tải bảng giá đầy đủ</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+<article style="flex: 1 1 260px; min-width: 0; background: #ffffff; border: 1px solid #d6d0c6; border-radius: 4px; display: flex; flex-direction: column">
+<div style="height: 168px; background: #ebe7e0; border-radius: 4px 4px 0 0; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #56606b">{{ p.sku }}</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; background: #ddeee8; color: #1a6b55; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 8px; border-radius: 2px">CÒN HÀNG</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ p.name }}</h3>
+<span style="font-size: 14px; line-height: 20px; color: #56606b">{{ p.spec }}</span>
+<div style="margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 22px; line-height: 28px; font-weight: 700; color: #16365c; font-variant-numeric: tabular-nums">{{ p.price }}</span>
+<span style="font-size: 12px; line-height: 16px; color: #56606b">{{ p.moq }} · Chưa gồm VAT</span>
+</div>
+<div style="display: flex; gap: 8px; padding-top: 8px">
+<a href="#bao-gia" class="mp-btn mp-glow-navy mp-btn-outline" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #7d766c; border-radius: 4px; color: #16365c; text-decoration: none; font-weight: 600; font-size: 14px; box-sizing: border-box">Báo giá</a>
+<a href="#bao-gia" class="mp-btn mp-glow-navy" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: #16365c; border-radius: 4px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 14px">Đặt mua</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Nhóm hàng khác</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{ others }}" as="o" hint-placeholder-count="5">
+<div style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; background: #ffffff; border: 1px solid #d6d0c6; border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; line-height: 22px; font-weight: 600">{{ o.name }}</span>
+<span style="font-size: 13px; line-height: 18px; color: #56606b">{{ o.spec }}</span>
+<span style="font-size: 17px; line-height: 24px; font-weight: 700; color: #16365c; font-variant-numeric: tabular-nums; padding-top: 4px">{{ o.price }}</span>
+<a href="#bao-gia" class="mp-btn mp-glow-navy mp-btn-outline" style="margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid #7d766c; border-radius: 4px; color: #16365c; text-decoration: none; font-weight: 600; font-size: 14px; box-sizing: border-box">Báo giá</a>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 20px; color: #56606b">Giá tham khảo cập nhật {{ capNhat }}, chưa gồm VAT và phí vận chuyển. Giá thép, xi măng, cát đá thay đổi theo ngày và theo khối lượng — gọi <a href="tel:0983605969" style="font-weight: 600">0983 605 969</a> để nhận giá chính xác.</p>
+</div>
+</div>
+</section>
+
+<!-- Vì sao chọn -->
+<section id="vi-sao" style="background: #16365c; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #dfe7f0">VÌ SAO CHỌN MINH PHƯƠNG</span>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em">Nói điều làm được, làm đúng điều đã nói</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4">
+<div style="flex: 1 1 240px; min-width: 0; border-top: 2px solid #dfe7f0; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #dfe7f0; font-variant-numeric: tabular-nums">{{ r.no }}</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ r.title }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #dfe7f0">{{ r.body }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Quy trình -->
+<section id="quy-trinh" style="border-bottom: 1px solid #d6d0c6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #56606b">QUY TRÌNH ĐẶT HÀNG</span>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em">Bốn bước, từ danh sách vật tư đến công trình</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="flex: 1 1 240px; min-width: 0; background: #ffffff; border: 1px solid #d6d0c6; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 40px; height: 40px; background: #dfe7f0; color: #16365c; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums">{{ s.no }}</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ s.title }}</h3>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #56606b">{{ s.body }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Khách hàng + Form báo giá -->
+<section id="bao-gia" style="background: #ebe7e0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #56606b">YÊU CẦU BÁO GIÁ</span>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em">Gửi danh sách vật tư, nhận báo giá trong 30 phút</h2>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #56606b">Chúng tôi phục vụ ba nhóm khách hàng, mỗi nhóm có chính sách giá và công nợ riêng.</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="background: #ffffff; border: 1px solid #d6d0c6; border-radius: 4px; padding: 16px; display: flex; gap: 16px; align-items: flex-start">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16365c" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="M2 20h20M4 20V10l8-6 8 6v10M9 20v-6h6v6"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Nhà thầu</span><span style="font-size: 14px; line-height: 20px; color: #56606b">Giao theo tiến độ thi công, tách đơn theo hạng mục.</span></div>
+</div>
+<div style="background: #ffffff; border: 1px solid #d6d0c6; border-radius: 4px; padding: 16px; display: flex; gap: 16px; align-items: flex-start">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16365c" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="M3 21V7h6V3h12v18M3 21h18M13 7h4M13 11h4M13 15h4M6 11h0M6 15h0"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Công ty xây dựng</span><span style="font-size: 14px; line-height: 20px; color: #56606b">Hợp đồng khung, báo giá cố định theo quý.</span></div>
+</div>
+<div style="background: #ffffff; border: 1px solid #d6d0c6; border-radius: 4px; padding: 16px; display: flex; gap: 16px; align-items: flex-start">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16365c" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="M1 7h13v10H1zM14 10h5l4 4v3h-9M5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Đại lý cấp 2</span><span style="font-size: 14px; line-height: 20px; color: #56606b">Giá sỉ từ 200 bao, giao nguyên xe tới cửa hàng.</span></div>
+</div>
+</div>
+</div>
+<form id="mp-quote-form" novalidate style="flex: 1 1 440px; min-width: 0; background: #ffffff; border: 1px solid #d6d0c6; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Thông tin yêu cầu</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Họ và tên
+<input type="text" name="name" required autocomplete="name" placeholder="Nguyễn Văn A" style="font: inherit; font-weight: 400; font-size: 16px; min-height: 44px; padding: 0 12px; border: 1px solid #7d766c; border-radius: 2px; background: #ffffff; color: #1a2430; box-sizing: border-box">
+</label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Số điện thoại / Zalo
+<input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" style="font: inherit; font-weight: 400; font-size: 16px; min-height: 44px; padding: 0 12px; border: 1px solid #7d766c; border-radius: 2px; background: #ffffff; color: #1a2430; box-sizing: border-box">
+</label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Bạn là
+<select name="segment" style="font: inherit; font-weight: 400; font-size: 16px; min-height: 44px; padding: 0 12px; border: 1px solid #7d766c; border-radius: 2px; background: #ffffff; color: #1a2430">
+<option>Nhà thầu</option>
+<option>Công ty xây dựng</option>
+<option>Đại lý cấp 2</option>
+<option>Chủ nhà tự xây</option>
+</select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Địa chỉ công trình
+<input type="text" name="site" placeholder="Quận/huyện, tỉnh/thành" style="font: inherit; font-weight: 400; font-size: 16px; min-height: 44px; padding: 0 12px; border: 1px solid #7d766c; border-radius: 2px; background: #ffffff; color: #1a2430; box-sizing: border-box">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Danh sách vật tư và khối lượng
+<textarea name="items" rows="4" placeholder="Ví dụ: Xi măng PCB40 — 300 bao; Thép cuộn D8 — 2 tấn" style="font: inherit; font-weight: 400; font-size: 16px; line-height: 24px; padding: 10px 12px; border: 1px solid #7d766c; border-radius: 2px; background: #ffffff; color: #1a2430; resize: vertical; box-sizing: border-box"></textarea>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Hoặc gửi ảnh / file bảng khối lượng <span style="font-weight: 400; color: #56606b">(không bắt buộc)</span>
+<input type="file" name="attachments" class="mp-file" multiple accept="image/*,.pdf,.xls,.xlsx,.doc,.docx">
+<span style="font-size: 12px; line-height: 16px; font-weight: 400; color: #56606b">Chụp ảnh bản vẽ, bảng dự toán hoặc tờ ghi tay đều được. Ảnh, PDF, Excel, Word — tối đa 5 file.</span>
+</label>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Website<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="mp-status" role="status" aria-live="polite"></div>
+<button type="submit" class="mp-submit mp-btn mp-glow-brick" style="font: inherit; font-weight: 600; font-size: 16px; min-height: 48px; background: #b4461b; color: #ffffff; border: none; border-radius: 4px; cursor: pointer">Gửi yêu cầu báo giá</button>
+<span style="font-size: 12px; line-height: 16px; color: #56606b">Chúng tôi chỉ dùng số điện thoại để gửi báo giá và xác nhận đơn hàng.</span>
+</form>
+</div>
+</section>
+
+<!-- Chân trang -->
+<footer style="background: #1a2430; color: #eef1f4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 22px; line-height: 28px; font-weight: 800">Minh Phương</span>
+<span style="font-size: 14px; line-height: 22px; color: #a3adb8">Tổng công ty Vật liệu xây dựng Minh Phương<br>Mã số thuế: [MÃ SỐ THUẾ]</span>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #a3adb8">LIÊN HỆ</span>
+<span>Hotline: 0983 605 969</span>
+<span>Zalo: [SỐ ZALO]</span>
+<span>Email: [EMAIL]</span>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #a3adb8">VĂN PHÒNG &amp; KHO</span>
+<span>Văn phòng: [ĐỊA CHỈ VĂN PHÒNG]</span>
+<span>Kho: [ĐỊA CHỈ KHO]</span>
+<span>Giờ làm việc: [GIỜ MỞ CỬA]</span>
+</div>
+</div>
+<div style="border-top: 1px solid #2c3642; padding-top: 20px; font-size: 12px; line-height: 16px; color: #a3adb8">Giá trên website chưa gồm VAT và phí vận chuyển. © 2026 Tổng công ty Vật liệu xây dựng Minh Phương.</div>
+</div>
+</footer>
+
+<!-- Nút Zalo nổi (máy tính) -->
+<a href="https://zalo.me/[SO-ZALO]" target="_blank" rel="noopener" class="mp-zalo-fab mp-btn mp-glow-zalo" aria-label="Chat Zalo với Minh Phương">
+<span class="mp-zalo-badge" aria-hidden="true">Zalo</span>
+Chat Zalo báo giá
+</a>
+
+<!-- Thanh liên hệ cố định (điện thoại) -->
+<nav class="mp-mobile-bar" aria-label="Liên hệ nhanh">
+<a href="tel:0983605969" class="mp-bar-call mp-btn mp-glow-navy">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+Gọi ngay
+</a>
+<a href="https://zalo.me/[SO-ZALO]" target="_blank" rel="noopener" class="mp-bar-zalo mp-btn mp-glow-zalo">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+Chat Zalo
+</a>
+<a href="#bao-gia" class="mp-bar-quote mp-btn mp-glow-brick">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"></path></svg>
+Báo giá
+</a>
+</nav>
+
+</div>
+</x-dc>
+<!-- Gửi form báo giá về email (qua FormSubmit.co) -->
+<script>
+(function () {
+  // Email nhận yêu cầu báo giá
+  var RECEIVE_EMAIL = 'phuongcm31@gmail.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + RECEIVE_EMAIL;
+  var HOTLINE = '0983 605 969';
+  var MAX_FILES = 5;
+  var MAX_TOTAL_MB = 10; // FormSubmit giới hạn tổng dung lượng file 10 MB
+
+  function setStatus(form, type, msg) {
+    var el = form.querySelector('.mp-status');
+    if (!el) return;
+    el.className = 'mp-status' + (type ? ' is-' + type : '');
+    el.textContent = msg || '';
+  }
+  function mark(input, bad) {
+    if (input) input.classList.toggle('mp-invalid', !!bad);
+  }
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || form.id !== 'mp-quote-form') return;
+    e.preventDefault();
+
+    var f = form.elements;
+    var name = (f.name.value || '').trim();
+    var phone = (f.phone.value || '').replace(/[\s.\-]/g, '');
+    var site = (f.site.value || '').trim();
+    var items = (f.items.value || '').trim();
+    var fileInput = f.attachments;
+    var files = fileInput && fileInput.files ? Array.prototype.slice.call(fileInput.files) : [];
+
+    var errors = [];
+    mark(f.name, !name); if (!name) errors.push('họ tên');
+    var phoneOk = /^(\+?84|0)\d{9,10}$/.test(phone);
+    mark(f.phone, !phoneOk); if (!phoneOk) errors.push('số điện thoại hợp lệ');
+    if (errors.length) { setStatus(form, 'error', 'Vui lòng nhập ' + errors.join(' và ') + '.'); return; }
+    if (!items && !files.length) { mark(f.items, true); setStatus(form, 'error', 'Vui lòng ghi danh sách vật tư hoặc đính kèm ảnh/file bảng khối lượng.'); return; }
+    mark(f.items, false);
+    if (files.length > MAX_FILES) { setStatus(form, 'error', 'Tối đa ' + MAX_FILES + ' file mỗi lần gửi.'); return; }
+    var total = files.reduce(function (t, x) { return t + x.size; }, 0);
+    if (total > MAX_TOTAL_MB * 1024 * 1024) { setStatus(form, 'error', 'Tổng dung lượng file vượt ' + MAX_TOTAL_MB + ' MB. Vui lòng bớt file hoặc gửi qua Zalo.'); return; }
+
+    var fd = new FormData();
+    fd.append('_subject', 'Yêu cầu báo giá mới: ' + name + ' - ' + phone);
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('_honey', f._honey ? f._honey.value : '');
+    fd.append('Họ và tên', name);
+    fd.append('Số điện thoại / Zalo', phone);
+    fd.append('Khách hàng là', f.segment.value);
+    fd.append('Địa chỉ công trình', site || '(không ghi)');
+    fd.append('Danh sách vật tư', items || '(xem file đính kèm)');
+    fd.append('Số file đính kèm', String(files.length));
+    fd.append('Gửi từ trang', location.href);
+    files.forEach(function (file, i) { fd.append('attachment' + (i ? i + 1 : ''), file, file.name); });
+
+    var btn = form.querySelector('.mp-submit');
+    if (btn) btn.disabled = true;
+    setStatus(form, 'busy', files.length ? 'Đang gửi yêu cầu và file đính kèm…' : 'Đang gửi yêu cầu…');
+
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Gửi thất bại');
+        });
+      })
+      .then(function () {
+        form.reset();
+        setStatus(form, 'ok', 'Đã nhận yêu cầu! Minh Phương sẽ gọi lại hoặc gửi báo giá qua Zalo trong 30 phút (giờ làm việc).');
+      })
+      .catch(function () {
+        setStatus(form, 'error', 'Chưa gửi được, vui lòng thử lại hoặc gọi ngay ' + HOTLINE + '.');
+      })
+      .then(function () {
+        if (btn) btn.disabled = false;
+      });
+  }, true);
+})();
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+function mpBangGia() {
+  var g = window.MP_BANG_GIA || {};
+  return {
+    capNhat: g.ngayCapNhat || '',
+    products: (g.sanPhamChinh || []).map(function (x) {
+      return { sku: 'SKU ' + x.ma, name: x.ten, spec: x.quyCach, price: x.gia, moq: x.donToiThieu };
+    }),
+    others: (g.nhomKhac || []).map(function (x) {
+      return { name: x.ten, spec: x.quyCach, price: x.gia };
+    })
+  };
+}
+class Component extends DCLogic {
+renderVals() {
+return {
+// Giá lấy từ khối BẢNG GIÁ ở cuối file
+...mpBangGia(),
+reasons: [
+{ no: '01', title: 'Giá rõ ràng, tách bạch', body: 'Báo giá ghi đủ đơn giá, đơn vị tính, VAT và phí vận chuyển. Không phát sinh sau khi chốt.' },
+{ no: '02', title: 'Hàng đúng quy cách', body: 'Mỗi lô có chứng chỉ chất lượng và xuất xứ, đạt tiêu chuẩn TCVN tương ứng.' },
+{ no: '03', title: 'Giao đúng hẹn', body: 'Giao tận công trình trong 24 giờ tại nội thành, theo khung giờ công trình cho phép.' },
+{ no: '04', title: 'Chiết khấu theo khối lượng', body: 'Chiết khấu 5% cho đơn từ 10 tấn. Công nợ linh hoạt cho khách hàng có hợp đồng khung.' }
+],
+steps: [
+{ no: '1', title: 'Gửi danh sách vật tư', body: 'Qua form, Zalo hoặc gọi hotline. Gửi ảnh bảng khối lượng cũng được.' },
+{ no: '2', title: 'Nhận báo giá', body: 'Báo giá chi tiết trong 30 phút trong giờ làm việc.' },
+{ no: '3', title: 'Chốt đơn, hẹn giờ giao', body: 'Xác nhận khối lượng, địa điểm và khung giờ xe vào công trình.' },
+{ no: '4', title: 'Giao hàng, nghiệm thu', body: 'Kiểm đếm tại chỗ, ký biên bản giao nhận và xuất hoá đơn VAT.' }
+]
+};
+}
+}
+</script>
+<!-- =====================================================================
+     BẢNG GIÁ MINH PHƯƠNG — SỬA GIÁ TẠI ĐÂY
+     Cách sửa:
+       - Chỉ sửa chữ nằm giữa hai dấu nháy đơn '...'
+       - Giữ nguyên dấu phẩy ở cuối mỗi dòng và dấu ngoặc { } [ ]
+       - Thêm sản phẩm: copy nguyên một dòng { ... }, dán ngay bên dưới rồi sửa
+       - Sửa xong, lưu file và tải lại trang để kiểm tra
+     ===================================================================== -->
+<script>
+window.MP_BANG_GIA = {
+
+  // Ngày cập nhật giá (hiện ở dòng ghi chú dưới danh mục sản phẩm)
+  ngayCapNhat: '27/11/2026',
+
+  // 4 sản phẩm chính (thẻ lớn)
+  sanPhamChinh: [
+    { ma: 'XM-PCB40-50',  ten: 'Xi măng PCB40 — bao 50kg',   quyCach: 'Tiêu chuẩn TCVN 6260:2020',             gia: '85.000 đ/bao',      donToiThieu: 'Giá sỉ từ 200 bao' },
+    { ma: 'TC-D8-CB240',  ten: 'Thép cuộn D8, mác CB240-T',  quyCach: 'Cuộn ~200kg · Có chứng chỉ xuất xưởng', gia: '14.920.000 đ/tấn',  donToiThieu: 'Đơn tối thiểu 1 tấn' },
+    { ma: 'GO-4L-8818',   ten: 'Gạch ống 4 lỗ 8×8×18 cm',    quyCach: 'Gạch đất nung · Giao theo pallet',      gia: '1.450 đ/viên',      donToiThieu: 'Đơn tối thiểu 5.000 viên' },
+    { ma: 'CX-VANG-M3',   ten: 'Cát xây tô (cát vàng)',      quyCach: 'Đã sàng, sạch tạp chất',                gia: '750.000 đ/m³',      donToiThieu: 'Đơn tối thiểu 5 m³' },
+  ],
+
+  // Nhóm hàng khác (thẻ nhỏ)
+  nhomKhac: [
+    { ten: 'Đá 1×2, đá mi',          quyCach: 'Đá xanh, sàng sạch',             gia: 'Từ 620.000 đ/m³' },
+    { ten: 'Bê tông tươi',           quyCach: 'Mác 250, đá 1×2, có xe bơm',     gia: 'Từ 1.700.000 đ/m³' },
+    { ten: 'Thép hình, thép hộp',    quyCach: 'Báo giá theo quy cách, độ dày',  gia: 'Liên hệ báo giá' },
+    { ten: 'Gạch block không nung',  quyCach: '100×200×400 mm',                 gia: 'Từ 8.100 đ/viên' },
+    { ten: 'Phụ gia, chống thấm',    quyCach: 'Kova, Sika… thùng 4 kg',         gia: 'Từ 450.000 đ/thùng' },
+  ],
+
+};
+</script>
+<!-- ===================== HẾT BẢNG GIÁ ===================== -->
+</body>
+</html>
